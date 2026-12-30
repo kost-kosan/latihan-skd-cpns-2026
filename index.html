@@ -9,14 +9,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101B2D">
 <meta property="og:title" content="Siap Abdi — Latihan Soal CPNS, TNI, Polri & BUMN">
-<meta property="og:description" content="Latihan soal SKD CPNS: 2.555 soal TWK, TIU, TKP + pembahasan, sesi per subtes (TWK A–Q, TIU A–R, TKP A–Q), simulasi CAT, 91 kartu trik. Rp20.000 sekali bayar. Bukan aplikasi resmi BKN.">
+<meta property="og:description" content="Latihan soal SKD CPNS: 2.555 soal TWK, TIU, TKP + pembahasan, sesi per subtes (TWK A–Q, TIU A–R, TKP A–Q), simulasi CAT, 91 kartu trik. Rp20.000 sekali bayar s.d. 31 Des 2026, lalu Rp49.000. Bukan aplikasi resmi BKN.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abdi-cpns.my.id/">
 <meta property="og:image" content="https://abdi-cpns.my.id/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Latihan soal SKD CPNS: 2.555 soal TWK, TIU, TKP + pembahasan, sesi per subtes (TWK A–Q, TIU A–R, TKP A–Q), simulasi CAT, 91 kartu trik. Rp20.000 sekali bayar. Bukan aplikasi resmi BKN.">
+<meta name="description" content="Latihan soal SKD CPNS: 2.555 soal TWK, TIU, TKP + pembahasan, sesi per subtes (TWK A–Q, TIU A–R, TKP A–Q), simulasi CAT, 91 kartu trik. Rp20.000 sekali bayar s.d. 31 Des 2026, lalu Rp49.000. Bukan aplikasi resmi BKN.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -776,10 +776,10 @@ const f=(model,batang,opsi,kunci,bahas,topik)=>({k:"TIU",fig:{model:model,batang
 // Nomor WhatsApp bisnis (format 628xxxxxxxxxx). Terisi 6285878782553 — konfirmasi Direktur sebagai nomor jualan masih menunggu.
 // P43 (arahan Direktur 23 Nov 09:39): tombol WA TETAP TAMPIL — cara lama dibiarkan, Lynk.id hanya ditambah. Handler wabuy tetap ada, jangan hapus.
 const FEEDBACK="6285878782553";
-const HARGA_ASLI="Rp85.000";
+const HARGA_ASLI="Rp49.000";
 const PROMO_SAMPAI="31 Desember 2026";
 /* Logika tanggal promo: harga peluncuran Rp20.000 hanya berlaku sampai 31 Des 2026 pukul 23.59
-   (waktu perangkat pengguna). Lewat tanggal itu harga otomatis menjadi harga normal Rp85.000
+   (waktu perangkat pengguna). Lewat tanggal itu harga otomatis menjadi harga normal Rp49.000
    dan semua tampilan coret/promo hilang — tidak perlu update manual. */
 const PROMO_AKTIF=Date.now()<=new Date(2026,11,31,23,59,59).getTime();
 const HARGA=PROMO_AKTIF?"Rp20.000":HARGA_ASLI;
@@ -1629,7 +1629,7 @@ function modePage(){
   <div class="p45-sec" style="padding-top:6px"><h3 class="p45-h" style="font-size:22px">Pilih mode latihan</h3>
   <p class="p45-hint">Satu ketuk untuk memilih. Kartu terpilih ditandai border emas.</p>
   <div class="p45-mode-sec"><p class="p45-mode-sec-h">Gratis</p><p class="p45-mode-sec-sub">Bisa dipakai hari ini — 10 soal gratis per hari + Simulasi Mini 1x.</p><div class="p45-mode-grid">${modes.filter(function(m){return m.g==="free"}).map(modeCardHTML).join("")}</div></div>
-  <div class="p45-mode-sec"><p class="p45-mode-sec-h">Premium</p><p class="p45-mode-sec-sub">Terbuka semua setelah Premium aktif — ${HARGA} sekali bayar, s.d. 31 Des 2026.</p><div class="p45-mode-grid">${modes.filter(function(m){return m.g==="prem"}).map(modeCardHTML).join("")}</div>${prem?"":`<button class="p45-btn-line p45-btn-block" id="modeprem" style="margin-top:12px">Buka Premium — ${HARGA} sekali bayar</button>`}</div>
+  <div class="p45-mode-sec"><p class="p45-mode-sec-h">Premium</p><p class="p45-mode-sec-sub">Terbuka semua setelah Premium aktif — ${HARGA} sekali bayar${PROMO_AKTIF?", s.d. 31 Des 2026":""}.</p><div class="p45-mode-grid">${modes.filter(function(m){return m.g==="prem"}).map(modeCardHTML).join("")}</div>${prem?"":`<button class="p45-btn-line p45-btn-block" id="modeprem" style="margin-top:12px">Buka Premium — ${HARGA} sekali bayar</button>`}</div>
   <div style="margin-top:16px"><button class="p45-btn-gold p45-btn-block" id="modestart">${startLabel[sel]}</button></div>
   <p class="p45-fine-note">Gratis 10 soal latihan per hari · Simulasi Mini 1x gratis · selebihnya Premium.</p>
   <div id="modemsg" aria-live="polite"></div></div>`;
@@ -1948,7 +1948,7 @@ function premiumPage(note){
   <h2>Cara beli</h2>
   <div class="card"><p style="margin:0 0 8px"><b>Cara 1 — Beli via Lynk.id (baru)</b></p><ol style="margin:0;padding-left:22px;line-height:1.65">
   <li style="margin:0 0 8px">Tekan BELI VIA LYNK.ID di bawah.</li>
-  <li style="margin:0 0 8px">Bayar Rp20.000 di Lynk.id.</li>
+  <li style="margin:0 0 8px">Bayar ${HARGA} di Lynk.id.</li>
   <li style="margin:0 0 8px">Ambil kode di halaman klaim <a href="https://siap-abdi-lynkid.jogja.workers.dev/" target="_blank" rel="noopener">https://siap-abdi-lynkid.jogja.workers.dev/</a> setelah pembayaran terkonfirmasi — masukkan nomor order + email checkout, lalu salin kode yang tampil.</li>
   <li style="margin:0 0 8px">Salin kode dari halaman klaim, tempel di kolom kode di bawah (Langkah 3), lalu ketuk AKTIFKAN.</li>
   <li style="margin:0">Premium aktif setelah kode diterima — 1 kode = 1 pembeli, maksimal 2 akun.</li>
@@ -1961,7 +1961,7 @@ function premiumPage(note){
   </ol></div>
   ${acctCardHTML()}
   <h2>Langkah 2 — Beli Premium</h2>
-  <div class="card">${PROMO_AKTIF?`<span class="sticker">HARGA PELUNCURAN</span><div class="price-row" style="margin-top:12px"><span class="price-old">${HARGA_ASLI}</span><span class="price">${HARGA}</span><span class="savebadge">HEMAT 76% · Rp65.000</span></div>`:`<span class="sticker">HARGA PREMIUM</span><div class="price-row" style="margin-top:12px"><span class="price">${HARGA}</span></div>`}<p style="margin:8px 0 0"><b>${HARGA} membuka semua Premium di aplikasi ini.</b></p><p style="margin:8px 0 0"><b>Satu kode, empat jalur.</b> Satu kode Premium yang sama membuka <b>keempat jalur sekaligus</b> — CPNS lengkap (2.555 soal) plus soal contoh TNI, Polri, dan BUMN — masing-masing dengan pengalaman dan identitas latihannya sendiri. Tidak perlu kode terpisah per jalur.</p><p class="mut" style="margin:2px 0 0">Sekali bayar · tanpa langganan · tanpa kedaluwarsa</p>${PROMO_AKTIF?`<div class="promonote"><b>Promo sampai ${PROMO_SAMPAI}.</b> Setelah tanggal itu, harga Premium menjadi <b>${HARGA_ASLI}</b>.</div>`:""}
+  <div class="card">${PROMO_AKTIF?`<span class="sticker">HARGA PELUNCURAN</span><div class="price-row" style="margin-top:12px"><span class="price-old">${HARGA_ASLI}</span><span class="price">${HARGA}</span><span class="savebadge">HEMAT 59% · Rp29.000</span></div>`:`<span class="sticker">HARGA PREMIUM</span><div class="price-row" style="margin-top:12px"><span class="price">${HARGA}</span></div>`}<p style="margin:8px 0 0"><b>${HARGA} membuka semua Premium di aplikasi ini.</b></p><p style="margin:8px 0 0"><b>Satu kode, empat jalur.</b> Satu kode Premium yang sama membuka <b>keempat jalur sekaligus</b> — CPNS lengkap (2.555 soal) plus soal contoh TNI, Polri, dan BUMN — masing-masing dengan pengalaman dan identitas latihannya sendiri. Tidak perlu kode terpisah per jalur.</p><p class="mut" style="margin:2px 0 0">Sekali bayar · tanpa langganan · tanpa kedaluwarsa</p>${PROMO_AKTIF?`<div class="promonote"><b>Promo sampai ${PROMO_SAMPAI}.</b> Setelah tanggal itu, harga Premium menjadi <b>${HARGA_ASLI}</b>.</div>`:""}
   <details class="dd21" style="margin:12px 0 0"><summary class="ddh"><span class="grow"><b>Lihat semua yang didapat</b><span class="ddsub">Bank soal, latihan, simulasi, trik &amp; lainnya — ketuk untuk membuka</span></span><span class="ddchev" aria-hidden="true">▾</span></summary><div class="ddbody"><ul class="feat"><li>${ic("check")}<span>Bank penuh: 2.555 soal CPNS + 262 soal contoh TNI/Polri/BUMN (pilot). Soal CPNS terklasifikasi: TWK ${nQ("TWK")}, TIU ${nQ("TIU")}, TKP ${nQ("TKP")} (${TOPICS.length} topik)</span></li><li>${ic("check")}<span>Latihan acak, per subtes, dan per topik tanpa batas</span></li><li>${ic("check")}<span>Latihan per sesi per subtes (maksimal 50 soal per sesi, pilih lewat kartu sesi)</span></li><li>${ic("check")}<span>Simulasi CAT A–D 110 soal / 100 menit + Simulasi Mini tanpa batas</span></li><li>${ic("check")}<span>Pembahasan lengkap semua soal</span></li><li>${ic("check")}<span>${TRICKS.length+TRIK_MODEL.length+STRATEGI450.length} kartu Trik Cepat (${TRICKS.length} per topik + ${TRIK_MODEL.length} per model soal + ${STRATEGI450.length} Strategi Skor 450+) + ${nTeknik()} Teknik Cepat + Cara Menghafal &amp; rencana 14 hari</span></li></ul>
   <div class="disc" style="margin-bottom:0"><b>Jujur:</b> Soal Figural (gambar): pilot 45 soal tersedia di latihan; Simulasi Penuh (CAT) masih tanpa Figural. Yang kamu beli adalah 2.555 soal CPNS + 262 soal contoh TNI/Polri/BUMN (pilot) di atas. Ini alat latihan, bukan soal resmi BKN, dan tidak menjamin kelulusan.</div></div></details></div>
   <div class="card"><a class="btn pri mega" id="lynkbuy" href="https://lynk.id/kappi/eqmjk10d6qr1" target="_blank" rel="noopener" style="background:linear-gradient(180deg,#15A08D 0%,#0F766E 55%,#0A5C54 100%);color:#fff">BELI VIA LYNK.ID — ${HARGA}</a>
@@ -1973,7 +1973,7 @@ function premiumPage(note){
   <h2>Gratis vs Premium</h2>
   <div class="card"><span class="sticker">GRATIS</span>
   <ul class="feat" style="margin:10px 0 14px"><li>${ic("check")}<span>10 soal latihan per hari (acak + per subtes + track, kuota bersama)</span></li><li>${ic("check")}<span>Latihan soal topik Sinonim dan antonim gratis penuh</span></li><li>${ic("check")}<span>Simulasi Mini 1 kali</span></li><li>${ic("check")}<span>Kartu trik Deret Angka</span></li></ul>
-  <span class="sticker">PREMIUM — Rp20.000 SEKALI BAYAR</span>
+  <span class="sticker">PREMIUM — ${HARGA} SEKALI BAYAR</span>
   <ul class="feat" style="margin:10px 0 0"><li>${ic("check")}<span>Semua 2.555 soal CPNS</span></li><li>${ic("check")}<span>Satu kode untuk 4 jalur: CPNS, TNI, Polri, BUMN</span></li><li>${ic("check")}<span>262 soal contoh TNI/Polri/BUMN</span></li><li>${ic("check")}<span>Semua sesi per subtes (TWK A–Q · TIU A–R · TKP A–Q)</span></li><li>${ic("check")}<span>Simulasi CAT A–D 110 soal/100 menit</span></li><li>${ic("check")}<span>Semua 91 kartu trik</span></li><li>${ic("check")}<span>Mode Figural penuh</span></li></ul></div>
   ${mascotHTML(FBST.user?"Kode dimasukkan di sini. Ketik atau tempel kodemu, lalu ketuk <b>AKTIFKAN</b>.":"Satu langkah lagi: masuk atau buat akun dulu di atas, baru masukkan kodemu di sini.")}
   <h2>${prem?"Coba kode lain / ganti kode":"Langkah 3 \u2014 Tukar kode aktivasi"}</h2>
